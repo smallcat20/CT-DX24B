@@ -1,0 +1,157 @@
+狀況1:
+
+ 不執行 cubemx 開啟keil 執行檔,僅切換 4DMX  <==> 24DMX時
+ 改變 main.h 定義並重新編譯即可 
+
+
+狀況2: 
+**** 凡有執行cubemx過後都需要修改如下 ********** 
+===================================================================================================================
+
+4DMX :  
+
+ 1. main.h 定義確定為 CT-DX24B
+
+ 2. 手動修改 UART_Init & TIM_INIT 部分定義文字
+
+ MX_USART3_UART_Init( ****.BaudRate = 115200 手動修改為 --> ****.BaudRate = uart_baud )
+ MX_USART2_UART_Init( ****.BaudRate = 115200 手動修改為 --> ****.BaudRate = uart_baud )
+ MX_USART1_UART_Init( ****.BaudRate = 115200 手動修改為 --> ****.BaudRate = uart_baud )  
+ MX_UART7_UART_Init( ****.BaudRate = 115200 手動修改為 --> ****.BaudRate = uart_baud )
+
+ MX_TIM13_Init( ***.Init.Period = 91-1; --> ***.Init.Period = dmx_break-1 ; )(Prescaler = 90-1 ; 不用改)
+ MX_TIM12_Init( ***.Init.Period = 12-1; --> ***.Init.Period = dmx_mab-1 ; )(Prescaler = 90-1 ; 不用改)
+
+ 3.將rtc.c 的初始設定刪除(不用給定初始時間值)
+ 
+  刪除如下程式段落
+
+  /** Initialize RTC and set the Time and Date 
+  */
+  sTime.Hours = 0x0;
+  sTime.Minutes = 0x0;
+  sTime.Seconds = 0x0;
+  sTime.SubSeconds = 0x0;
+  sTime.DayLightSaving = RTC_DAYLIGHTSAVING_NONE;
+  sTime.StoreOperation = RTC_STOREOPERATION_RESET;
+  if (HAL_RTC_SetTime(&hrtc, &sTime, RTC_FORMAT_BCD) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sDate.WeekDay = RTC_WEEKDAY_MONDAY;
+  sDate.Month = RTC_MONTH_JANUARY;
+  sDate.Date = 0x1;
+  sDate.Year = 0x0;
+
+  if (HAL_RTC_SetDate(&hrtc, &sDate, RTC_FORMAT_BCD) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+1.
+	**** 凡有執行cubemx過後都需要修改如下 ********** 
+		
+	將rtc.c 的初始設定刪除(不用給定初始時間值)
+  刪除如下程式段落
+
+  /** Initialize RTC and set the Time and Date 
+  */
+  sTime.Hours = 0x0;
+  sTime.Minutes = 0x0;
+  sTime.Seconds = 0x0;
+  sTime.SubSeconds = 0x0;
+  sTime.DayLightSaving = RTC_DAYLIGHTSAVING_NONE;
+  sTime.StoreOperation = RTC_STOREOPERATION_RESET;
+  if (HAL_RTC_SetTime(&hrtc, &sTime, RTC_FORMAT_BCD) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sDate.WeekDay = RTC_WEEKDAY_MONDAY;
+  sDate.Month = RTC_MONTH_JANUARY;
+  sDate.Date = 0x1;
+  sDate.Year = 0x0;
+
+  if (HAL_RTC_SetDate(&hrtc, &sDate, RTC_FORMAT_BCD) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  
+  
+ 2.刪除 user_diskio.c & app_fatfs.c 這 2 個程式
+  		
+ 3. keil file 結構 Application/Fatfs/Target 
+    cubmx 產生的 ffconf.h 一定是 R0.12c版,所以一定要將它置換成(R0.15版所需的檔案 ffconf.h)
+
+ 4. keil file 結構 Middleware/Fatfs
+	  cubmx 產生的 ffconf.h 一定是 R0.12c版,所以一定要將它置換成(R0.15版所需的檔案 diskio.c , ff.c , ff_gen_drv.c )
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+===================================================================================================================
+24DMX :  
+
+ 1. main.h 定義確定為 CT-DX224B
+
+ 2. 手動修改 UART_Init & TIM_INIT 部分定義文字
+
+ MX_USART3_UART_Init( 確認已修改為 ****.BaudRate = uart_baud )
+ MX_USART2_UART_Init( 確認已修改為 ****.BaudRate = uart_baud )
+ MX_USART1_UART_Init( 確認已修改為 ****.BaudRate = uart_baud )  
+ MX_UART7_UART_Init ( 確認已修改為 ****.BaudRate = uart_baud )
+
+ MX_TIM13_Init( 確認已修改為 ***.Init.Period = dmx_break-1 ; ) (Prescaler = 90-1 ; 不用改)
+ MX_TIM12_Init( 確認已修改為 ***.Init.Period = dmx_mab-1 ; )(Prescaler = 90-1 ; 不用改)
+
+ 3.將rtc.c 的初始設定刪除(不用給定初始時間值)
+
+  刪除如下程式段落
+
+  /** Initialize RTC and set the Time and Date 
+  */
+  sTime.Hours = 0x0;
+  sTime.Minutes = 0x0;
+  sTime.Seconds = 0x0;
+  sTime.SubSeconds = 0x0;
+  sTime.DayLightSaving = RTC_DAYLIGHTSAVING_NONE;
+  sTime.StoreOperation = RTC_STOREOPERATION_RESET;
+  if (HAL_RTC_SetTime(&hrtc, &sTime, RTC_FORMAT_BCD) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sDate.WeekDay = RTC_WEEKDAY_MONDAY;
+  sDate.Month = RTC_MONTH_JANUARY;
+  sDate.Date = 0x1;
+  sDate.Year = 0x0;
+
+  if (HAL_RTC_SetDate(&hrtc, &sDate, RTC_FORMAT_BCD) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+ 4.刪除 user_diskio.c & app_fatfs.c 這 2 個程式
+  		
+ 5. keil file 結構 Application/Fatfs/Target 
+    cubmx 產生的 ffconf.h 一定是 R0.12c版,所以一定要將它置換成(R0.15版所需的檔案 ffconf.h)
+
+ 6. keil file 結構 Middleware/Fatfs
+	  cubmx 產生的 ffconf.h 一定是 R0.12c版,所以一定要將它置換成(R0.15版所需的檔案 diskio.c , ff.c , ff_gen_drv.c )
+  

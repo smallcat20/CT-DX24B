@@ -1,0 +1,18 @@
+
+
+1. copy&解壓 FatFs_015.zip 至  F:\STM32Cube\Repository\STM32Cube_FW_F4_V1.25.2\Middlewares\Third_Party 下
+
+2. keil 置換 C/C+ 編譯路徑 F:\STM32Cube\Repository\STM32Cube_FW_F4_V1.25.2\Middlewares\Third_Party\FatFs
+
+修改成 F:\STM32Cube\Repository\STM32Cube_FW_F4_V1.25.2\Middlewares\Third_Party\FatFs_015
+
+3. copy (R015) ffconf.h 至 F:\ARTLED\ST\DMX_CTRL\M4\CT-DX24B\Inc 下並設定所需修改的內容
+
+4. copy ff.h , ff_gen_drv.h , diskio.h 至 F:\ARTLED\ST\DMX_CTRL\M4\CT-DX24B\Inc 下
+
+4. keil file 結構 (替換原Cubemx 產生) Middleware/Fatfs/ 下 
+   diskio.c , ff.c , ff_gen_drv.c 成 R015 版本的
+
+// 5. diskio.spi.h mark include file "integer.h" 以免編譯錯誤
+
+// 6. user_diskio.spi.c add #include "main.h"  以免編譯錯誤  

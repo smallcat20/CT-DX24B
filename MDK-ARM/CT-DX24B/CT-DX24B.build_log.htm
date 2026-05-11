@@ -1,0 +1,94 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: £gVision V5.23.0.0
+Copyright (C) 2017 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: ed Eric, s, LIC=X1ENN-YM6K5-CZHWV-PLWE5-PM130-YP9N6
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Professional  Version: 5.23
+Toolchain Path:  C:\Keil_v5\ARM\ARMCC\Bin
+C Compiler:      Armcc.exe V5.06 update 4 (build 422)
+Assembler:       Armasm.exe V5.06 update 4 (build 422)
+Linker/Locator:  ArmLink.exe V5.06 update 4 (build 422)
+Library Manager: ArmAr.exe V5.06 update 4 (build 422)
+Hex Converter:   FromElf.exe V5.06 update 4 (build 422)
+CPU DLL:         SARMCM3.DLL V5.23
+Dialog DLL:      DCM.DLL V1.15.0.0
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V2.0.18.0
+Dialog DLL:      TCM.DLL V1.27.0.0
+ 
+<h2>Project:</h2>
+F:\ARTLED\ST\DMX_CTRL\M4\CT-DX24B\MDK-ARM\CT-DX24B.uvprojx
+Project File Date:  11/28/2023
+
+<h2>Output:</h2>
+*** Using Compiler 'V5.06 update 4 (build 422)', folder: 'C:\Keil_v5\ARM\ARMCC\Bin'
+Build target 'CT-DX24B'
+compiling dac.c...
+compiling gpio.c...
+compiling main.c...
+../Src/main.c(948): warning:  #177-D: variable "pp"  was declared but never referenced
+  	uint16_t *pp;
+../Src/main.c(2027): warning:  #177-D: label "exit_new_sdcmd"  was declared but never referenced
+  exit_new_sdcmd:	
+../Src/main.c(4066): warning:  #177-D: variable "j_temp"  was declared but never referenced
+  				uint16_t j_temp ;
+../Src/main.c(2968): warning:  #177-D: variable "temp_pwm"  was declared but never referenced
+  	uint16_t temp_pwm,temp_pwm1,temp_pwm2 ,temp_pwm3;
+../Src/main.c(2968): warning:  #177-D: variable "temp_pwm1"  was declared but never referenced
+  	uint16_t temp_pwm,temp_pwm1,temp_pwm2 ,temp_pwm3;
+../Src/main.c(2968): warning:  #177-D: variable "temp_pwm2"  was declared but never referenced
+  	uint16_t temp_pwm,temp_pwm1,temp_pwm2 ,temp_pwm3;
+../Src/main.c(2968): warning:  #177-D: variable "temp_pwm3"  was declared but never referenced
+  	uint16_t temp_pwm,temp_pwm1,temp_pwm2 ,temp_pwm3;
+../Src/main.c(8858): warning:  #177-D: variable "ddd"  was declared but never referenced
+  	uint32_t  ddd ;
+../Src/main.c(267): warning:  #550-D: variable "DMX"  was set but never used
+  static unsigned char DMX[5] ;
+../Src/main.c(403): warning:  #177-D: variable "ss_id"  was declared but never referenced
+  static char  ss_id[22] ;		
+../Src/main.c(718): warning:  #177-D: variable "pgm_still"  was declared but never referenced
+  static unsigned int const pgm_still[8][4] = {  // static image program 
+../Src/main.c: 11 warnings, 0 errors
+compiling dma.c...
+compiling i2c.c...
+compiling iwdg.c...
+compiling sdio.c...
+compiling rtc.c...
+..\Src\rtc.c(32): warning:  #177-D: variable "sTime"  was declared but never referenced
+    RTC_TimeTypeDef sTime = {0};
+..\Src\rtc.c(33): warning:  #177-D: variable "sDate"  was declared but never referenced
+    RTC_DateTypeDef sDate = {0};
+..\Src\rtc.c: 2 warnings, 0 errors
+compiling tim.c...
+compiling stm32f4xx_hal_msp.c...
+compiling stm32f4xx_it.c...
+compiling usart.c...
+linking...
+Program Size: Code=47752 RO-data=9440 RW-data=784 ZI-data=49800  
+FromELF: creating hex file...
+"CT-DX24B\CT-DX24B.axf" - 0 Error(s), 13 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                http://www.keil.com/pack/ARM.CMSIS.5.9.0.pack
+                ARM::CMSIS:CORE:5.6.0
+                CMSIS (Common Microcontroller Software Interface Standard)
+   * Component: CORE Version: 5.6.0
+
+<h2>Collection of Component include folders:</h2>
+  .\RTE\_CT-DX24B
+  C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.9.0\CMSIS\Core\Include
+  C:\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.15.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE:5.6.0
+Build Time Elapsed:  00:00:25
+</pre>
+</body>
+</html>
